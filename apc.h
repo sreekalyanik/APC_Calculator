@@ -1,0 +1,44 @@
+#ifndef APC_H
+#define APC_H
+
+#include <stdio.h>
+#include <stdlib.h>
+
+#define SUCCESS 0
+#define FAILURE -1
+
+typedef struct node
+{
+    int data;
+    struct node *prev;
+    struct node *next;
+} Dlist;
+
+/* Common functions */
+int create_list(char *str, Dlist **head, Dlist **tail);
+int insert_at_first(Dlist **head, Dlist **tail, int data);
+int insert_at_last(Dlist **head, Dlist **tail, int data);
+void delete_list(Dlist **head, Dlist **tail);
+void print_list(Dlist *head);
+int list_length(Dlist *head);
+int compare_lists(Dlist *head1, Dlist *head2);
+void remove_leading_zeros(Dlist **head, Dlist **tail);
+
+/* Arithmetic functions */
+int addition(Dlist *head1, Dlist *tail1,
+             Dlist *head2, Dlist *tail2,
+             Dlist **reshead, Dlist **restail);
+
+int subtraction(Dlist *head1, Dlist *tail1,
+                Dlist *head2, Dlist *tail2,
+                Dlist **reshead, Dlist **restail);
+
+int multiplication(Dlist *head1, Dlist *tail1,
+                   Dlist *head2, Dlist *tail2,
+                   Dlist **reshead, Dlist **restail);
+
+int division(Dlist *head1, Dlist *tail1,
+             Dlist *head2, Dlist *tail2,
+             Dlist **reshead, Dlist **restail);
+
+#endif
